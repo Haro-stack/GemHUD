@@ -1,0 +1,13 @@
+{
+  "name": "gemhud",
+  "version": "0.4.1",
+  "private": true,
+  "description": "Public-state Splendor helper for BGA and Hullqin",
+  "scripts": {
+    "build:extension": "powershell -NoProfile -ExecutionPolicy Bypass -File ./scripts/build-extension.ps1",
+    "test": "node --test tests/*.test.* && node --check chrome-extension/card-status.js && node --check chrome-extension/content-bridge.js && node --check chrome-extension/page-bootstrap.js && node --check chrome-extension/service-worker.js && node --check chrome-extension/options.js && node --check chrome-extension/bga-d3-driver.js && node --check chrome-extension/hullqin-driver.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

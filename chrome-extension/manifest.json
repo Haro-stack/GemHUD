@@ -1,0 +1,61 @@
+{
+  "manifest_version": 3,
+  "name": "GemHUD D3 Advisor",
+  "short_name": "GemHUD",
+  "version": "0.4.1",
+  "description": "Remember public face-up reservations on BGA and Hullqin, with up to three authenticated Geminus AI suggestions per game.",
+  "minimum_chrome_version": "111",
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "permissions": ["storage"],
+  "host_permissions": [
+    "https://zephyrlabs.cloud/*"
+  ],
+  "background": {
+    "service_worker": "service-worker.js",
+    "type": "module"
+  },
+  "action": {
+    "default_title": "Configure GemHUD",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png"
+    }
+  },
+  "options_page": "options.html",
+  "content_scripts": [
+    {
+      "matches": [
+        "https://boardgamearena.com/*",
+        "https://*.boardgamearena.com/*",
+        "https://game.hullqin.cn/ccbs/*"
+      ],
+      "js": ["content-bridge.js"],
+      "run_at": "document_start",
+      "all_frames": false
+    },
+    {
+      "matches": [
+        "https://game.hullqin.cn/ccbs/*"
+      ],
+      "js": ["page-bootstrap.js", "card-status.js", "hullqin-driver.js"],
+      "run_at": "document_start",
+      "world": "MAIN",
+      "all_frames": false
+    },
+    {
+      "matches": [
+        "https://boardgamearena.com/*",
+        "https://*.boardgamearena.com/*"
+      ],
+      "js": ["page-bootstrap.js", "card-status.js", "bga-d3-driver.js"],
+      "run_at": "document_idle",
+      "world": "MAIN",
+      "all_frames": false
+    }
+  ]
+}
