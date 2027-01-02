@@ -43,3 +43,7 @@ npm run build:extension
 - Hullqin AI 请求仅发送到固定 HTTPS API；服务端校验完整 Hullqin 牌库状态并以 HMAC 绑定对局与规范化状态。Token 保存在 Chrome 扩展私有存储中。
 
 详见 [docs/FAIR_PLAY_AND_SCOPE.md](docs/FAIR_PLAY_AND_SCOPE.md)。
+
+## 许可
+
+本仓库的原创内容采用 [MITNC-1.0（MIT + NO CLAUDE）](LICENSE) 许可。第三方内容保留各自的许可。 已按 MIT 许可发布的旧版本保留原许可。
